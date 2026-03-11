@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Resume Analyzer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f4f7fb;
+}
+
+.navbar{
+background:#1f3c88;
+}
+
+.navbar-brand{
+color:white;
+font-weight:600;
+}
+
+.hero{
+padding:60px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-weight:600;
+color:#1f3c88;
+}
+
+.hero p{
+color:#555;
+}
+
+.card{
+border:none;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.btn-primary{
+background:#1f3c88;
+border:none;
+}
+
+.btn-primary:hover{
+background:#162c63;
+}
+
+.spinner{
+display:none;
+text-align:center;
+margin-top:20px;
+}
+
+.result-box{
+background:white;
+border-radius:10px;
+padding:25px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.feature{
+text-align:center;
+padding:20px;
+}
+
+.feature h5{
+margin-top:10px;
+}
+
+.footer{
+margin-top:60px;
+padding:20px;
+text-align:center;
+background:#e9ecef;
+color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="navbar-brand" href="#">AI Resume Analyzer</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>AI Resume Analyzer</h1>
+<p>Upload your resume and compare it with a job description using AI.</p>
+</div>
+
+<div class="container">
+
+<div class="row justify-content-center">
+<div class="col-lg-8">
+
+<div class="card p-4">
+
+<h4 class="mb-4 text-center">Analyze Your Resume</h4>
+
+<form id="analyzeForm" method="POST" enctype="multipart/form-data">
+
+<div class="mb-3">
+<label class="form-label">Upload Resume (PDF)</label>
+<input type="file" class="form-control" name="resume" accept=".pdf" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Paste Job Description</label>
+<textarea class="form-control" name="job_description" rows="6" required></textarea>
+</div>
+
+<div class="d-grid">
+<button class="btn btn-primary">Analyze Resume</button>
+</div>
+
+</form>
+
+<div class="spinner" id="spinner">
+
+<div class="spinner-border text-primary"></div>
+
+<p class="mt-2">AI is analyzing your resume...</p>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+{% if result %}
+
+<div class="row justify-content-center mt-5">
+
+<div class="col-lg-10">
+
+<div class="result-box">
+
+<h4 class="mb-3">Analysis Result</h4>
+
+<div id="markdown-result"></div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="container mt-5">
+
+<div class="row">
+
+<div class="col-md-4 feature">
+<h5>AI Resume Matching</h5>
+<p>Compares resume with job description using Natural Language Processing.</p>
+</div>
+
+<div class="col-md-4 feature">
+<h5>ATS Optimization</h5>
+<p>Get insights on how to improve your resume for ATS systems.</p>
+</div>
+
+<div class="col-md-4 feature">
+<h5>Skill Gap Analysis</h5>
+<p>Identify missing skills required for the target job role.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 AI Resume Analyzer • Built with Flask & Gemini AI
+</div>
+
+<script>
+
+const form=document.getElementById("analyzeForm");
+const spinner=document.getElementById("spinner");
+
+form.addEventListener("submit",function(){
+spinner.style.display="block";
+});
+
+</script>
+
+{% if result %}
+
+<script>
+
+const markdown={{ result | tojson | safe }};
+document.getElementById("markdown-result").innerHTML=marked.parse(markdown);
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
